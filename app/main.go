@@ -34,8 +34,8 @@ func main() {
 		os.Exit(1)	
 	}
 
-	req := strings.Trim(string(buff[:n]), "\n")
-	if req == "PING" {
+	req := string(buff[:n])
+	if req == "+PING\r\n" {
 		conn.Write([]byte("+PONG\r\n"))
 	}
 }
