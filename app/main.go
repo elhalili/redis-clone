@@ -25,7 +25,7 @@ func main() {
 	}
 	defer conn.Close()
 
-  HandlerReq(conn)
+  HandleReq(conn)
 }
 
 const _reqBufferSize = 4096
