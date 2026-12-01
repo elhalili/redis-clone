@@ -24,7 +24,6 @@ func main() {
 	}
 	defer conn.Close()
 
-	if req == "+PING\r\n" {
-		conn.Write([]byte("+PONG\r\n"))
-	}
+  // respond
+	conn.Write([]byte("+PONG\r\n"))
 }
