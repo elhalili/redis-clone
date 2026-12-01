@@ -16,6 +16,7 @@ func main() {
 		os.Exit(1)
 	}
 
+
 	// accept connection
 	conn, err := l.Accept()
 	if err != nil {
@@ -24,6 +25,24 @@ func main() {
 	}
 	defer conn.Close()
 
-  // respond
-	conn.Write([]byte("+PONG\r\n"))
+  HandlerReq(conn)
+}
+
+const _reqBufferSize = 4096
+
+func HandleReq(conn net.Conn) {
+  // read commands
+  for {
+    reqBuff := make([]byte, _reqBufferSize)
+  
+    // read req
+    _, err := conn.Read(reqBuff)
+    if err != nil {
+      fmt.Println("Error while reading conn payload")
+      os.Exit(1)
+    }
+
+    // respond
+    conn.Write([]byte("+PONG\r\n"))
+  }
 }
