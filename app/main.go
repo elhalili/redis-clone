@@ -18,14 +18,16 @@ func main() {
 
 
 	// accept connection
-	conn, err := l.Accept()
-	if err != nil {
-		fmt.Println("Error accepting connection: ", err.Error())
-		os.Exit(1)
-	}
-	defer conn.Close()
+  for {
+    conn, err := l.Accept()
+    if err != nil {
+      fmt.Println("Error accepting connection: ", err.Error())
+      os.Exit(1)
+    }
+    defer conn.Close()
 
-  HandleReq(conn)
+   go HandleReq(conn)
+  }
 }
 
 const _reqBufferSize = 4096
